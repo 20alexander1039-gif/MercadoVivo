@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MercadoVivo — Tu guía inteligente en el mercado local</title>
+  <!-- Tipografía moderna Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER / NAVBAR SUPERIOR FIJO
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="brand-logo" onclick="navigateTo('inicio')">
+      <div class="brand-icon">🥬</div>
+      <span>MercadoVivo</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Navegación principal">
+      <button class="nav-btn active" data-view="inicio" onclick="navigateTo('inicio')">Inicio</button>
+      <button class="nav-btn" data-view="mercado" onclick="navigateTo('mercado')">Mercado</button>
+      <button class="nav-btn" data-view="productos" onclick="navigateTo('productos')">Productos</button>
+      <button class="nav-btn" data-view="plan" onclick="navigateTo('plan')">
+        Plan <span class="badge-count" id="plan-badge">3</span>
+      </button>
+      <button class="nav-btn" data-view="perfil" onclick="navigateTo('perfil')">Perfil</button>
+    </nav>
+
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="global-search" placeholder="Buscar producto o puesto..." oninput="handleGlobalSearch(this.value)" />
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL (VISTAS SPA)
+       ======================================================================== -->
+  <main>
+
+    <!-- VISTA A: INICIO (LANDING PAGE) -->
+    <section id="view-inicio" class="view-section active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="hero-pill">Tu aliado antes, durante y después de comprar</span>
+          <h1 class="hero-title">Del mercado local directo a tu mesa, <span>sin perder tiempo</span>.</h1>
+          <p class="hero-desc">
+            MercadoVivo digitaliza la experiencia de los mercados tradicionales. Compara precios referenciales por puesto, arma tu ruta óptima desde casa y encuentra productos frescos al instante.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openAuthModal('login')">Iniciar Sesión</button>
+            <button class="btn btn-outline" onclick="openAuthModal('register')">Registrarse</button>
+            <button class="btn btn-green" onclick="navigateTo('mercado')">Explorar Mercado Central #1 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-grid">
+        <article class="journey-card">
+          <div class="journey-step">1. Antes de salir</div>
+          <h3>Planifica tu lista y ruta</h3>
+          <p>Selecciona tus productos desde casa, verifica qué puestos tienen stock y calcula el recorrido más corto y económico.</p>
+        </article>
+        <article class="journey-card">
+          <div class="journey-step">2. Durante la compra</div>
+          <h3>Ubica cada puesto exacto</h3>
+          <p>Navega por los pasillos del mercado con precios transparentes por kilo o unidad y evita dar vueltas innecesarias.</p>
+        </article>
+        <article class="journey-card">
+          <div class="journey-step">3. Después de comprar</div>
+          <h3>Historial y caseros favoritos</h3>
+          <p>Guarda tus puestos recurrentes, revisa tu ahorro acumulado y repite tus listas semanales en un clic.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- VISTA B: MERCADO (DETALLE Y PUESTOS) -->
+    <section id="view-mercado" class="view-section">
+      <nav class="breadcrumb" aria-label="Migas de pan">
+        <span class="link" onclick="navigateTo('inicio')">Inicio</span>
+        <span>&gt;</span>
+        <span class="link" onclick="navigateTo('mercado')">Mercado</span>
+        <span>&gt;</span>
+        <strong>Mercado Central #1 - Puestos</strong>
+      </nav>
+
+      <!-- Ficha del Mercado -->
+      <div class="market-header-card">
+        <div class="market-logo-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>MC #1</span>
+        </div>
+
+        <div>
+          <div class="market-info-top">
+            <div>
+              <h1>Mercado Central #1 — San Miguel</h1>
+              <p class="subtitle-muted">Abastecimiento fresco directo de productores locales y mayoristas.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="toggle-extra-btn" onclick="toggleExtraInfo()">Info extra (+)</button>
+          </div>
+
+          <div class="market-meta-grid">
+            <div class="meta-item"><strong>Dirección:</strong> Av. La Marina 1420, San Miguel</div>
+            <div class="meta-item"><strong>Tipo de mercado:</strong> Minorista y Mayorista</div>
+            <div class="meta-item"><strong>Horario:</strong> Lun - Dom · 6:00 a.m. a 6:30 p.m.</div>
+          </div>
+        </div>
+
+        <!-- Desplegable Info extra (+) -->
+        <div id="market-extra-info" class="extra-info-panel">
+          <div><strong>💳 Métodos de pago:</strong> Yape, Plin, Efectivo y POS en 85% de puestos.</div>
+          <div><strong>🚲 Accesibilidad:</strong> Rampas en puerta principal y zona de bicicletas.</div>
+          <div><strong>🧼 Certificación:</strong> Mercado Saludable Nivel A — Control sanitario semanal.</div>
+        </div>
+      </div>
+
+      <!-- Sección Puestos -->
+      <div class="section-title">
+        <h2>Puestos destacados</h2>
+        <span class="section-meta">6 puestos activos</span>
+      </div>
+      <div class="grid-3" id="stalls-grid"></div>
+
+      <!-- Sección Productos del Mercado -->
+      <div class="section-title">
+        <h2>Productos disponibles en este mercado</h2>
+        <button class="btn btn-green btn-sm" onclick="navigateTo('productos')">Ver catálogo completo</button>
+      </div>
+      <div class="grid-3" id="market-products-grid"></div>
+    </section>
+
+    <!-- VISTA C: PRODUCTOS (CATÁLOGO GENERAL) -->
+    <section id="view-productos" class="view-section">
+      <div class="section-title">
+        <h1>Catálogo General de Productos</h1>
+        <span id="catalog-count" class="section-meta">Mostrando todos</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills" id="category-filters">
+          <button class="filter-pill active" onclick="filterCatalog('Todos', this)">Todos</button>
+          <button class="filter-pill" onclick="filterCatalog('Frutas', this)">Frutas</button>
+          <button class="filter-pill" onclick="filterCatalog('Verduras', this)">Verduras</button>
+          <button class="filter-pill" onclick="filterCatalog('Carnes', this)">Carnes</button>
+          <button class="filter-pill" onclick="filterCatalog('Abarrotes', this)">Abarrotes</button>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="navigateTo('plan')">Ir a mi Plan de Ruta →</button>
+      </div>
+
+      <div class="grid-3" id="catalog-products-grid"></div>
+    </section>
+
+    <!-- VISTA D: PLAN (PLANIFICADOR DE RUTA DE COMPRAS) -->
+    <section id="view-plan" class="view-section">
+      <div class="section-title">
+        <h1>Planificador de Ruta de Compras</h1>
+      </div>
+
+      <div class="plan-layout">
+        <!-- Panel izquierdo: Configuración del viaje -->
+        <div class="plan-box">
+          <h3 class="box-heading">1. Configura tu salida</h3>
+
+          <div class="form-group">
+            <label for="home-address">Punto de partida (Dirección de casa)</label>
+            <input type="text" id="home-address" class="form-control" value="Jr. Independencia 450, Pueblo Libre" placeholder="Ingresa tu dirección o referencia..." />
+          </div>
+
+          <div class="form-group">
+            <label for="route-priority">Prioridad de optimización</label>
+            <select id="route-priority" class="form-control">
+              <option value="balanced">Equilibrado (Menor distancia + buen precio)</option>
+              <option value="cheapest">Máximo ahorro (Puestos más económicos)</option>
+              <option value="fastest">Ruta rápida (Menor recorrido entre pasillos)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Selecciona tus productos deseados (<span id="selected-count-label">3</span> seleccionados)</label>
+            <div class="checklist-grid" id="plan-checklist"></div>
+          </div>
+
+          <button class="btn btn-primary btn-full" onclick="generateOptimalRoute()">
+            Calcular Ruta Óptima
+          </button>
+        </div>
+
+        <!-- Panel derecho: Resultado de Ruta Óptima y Esquema Visual -->
+        <div class="plan-box">
+          <h3 class="box-heading">2. Ruta Óptima Sugerida</h3>
+
+          <div class="route-metrics" id="route-metrics">
+            <div class="metric-pill">
+              <span>Tiempo estimado</span>
+              <strong id="metric-time">18 min</strong>
+            </div>
+            <div class="metric-pill">
+              <span>Distancia total</span>
+              <strong id="metric-dist">1.4 km</strong>
+            </div>
+            <div class="metric-pill">
+              <span>Ahorro aprox.</span>
+              <strong id="metric-save">S/ 6.80</strong>
+            </div>
+          </div>
+
+          <!-- Mapa / Esquema visual simulado limpio -->
+          <div class="simulated-map">
+            <div class="map-caption">Esquema de recorrido sugerido</div>
+            <svg id="route-svg" viewBox="0 0 520 130" width="100%" height="120" aria-label="Mapa esquemático de ruta">
+              <path d="M 45 75 Q 150 25, 210 75 T 360 65 T 475 75" fill="none" stroke="#2E6F40" stroke-width="4" stroke-dasharray="7 5" />
+              <!-- Nodo 1: Casa -->
+              <circle cx="45" cy="75" r="14" fill="#121212" />
+              <text x="45" y="79" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">🏠</text>
+              <text x="45" y="108" text-anchor="middle" fill="#121212" font-size="11" font-weight="700">Casa</text>
+
+              <!-- Nodo 2: Mercado -->
+              <circle cx="210" cy="75" r="14" fill="#2E6F40" />
+              <text x="210" y="79" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">M1</text>
+              <text x="210" y="108" text-anchor="middle" fill="#1E5631" font-size="11" font-weight="700">Mercado #1</text>
+
+              <!-- Nodo 3: Parada 1 -->
+              <circle cx="355" cy="65" r="14" fill="#2E6F40" />
+              <text x="355" y="69" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">P1</text>
+              <text x="355" y="108" text-anchor="middle" fill="#1E5631" font-size="11" font-weight="700" id="svg-stop-1">Puesto 1</text>
+
+              <!-- Nodo 4: Parada 2 -->
+              <circle cx="475" cy="75" r="14" fill="#121212" />
+              <text x="475" y="79" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">P4</text>
+              <text x="475" y="108" text-anchor="middle" fill="#121212" font-size="11" font-weight="700" id="svg-stop-2">Puesto 4</text>
+            </svg>
+          </div>
+
+          <!-- Paso a paso -->
+          <ul class="route-timeline" id="route-timeline"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA E: PERFIL DE USUARIO -->
+    <section id="view-perfil" class="view-section">
+      <div class="profile-header-card">
+        <div class="profile-avatar" id="profile-avatar-initials">AT</div>
+        <div class="profile-data-box">
+          <h1>Usuario</h1>
+          <div class="profile-fields">
+            <div><strong>Nombre:</strong> <span id="user-name-display">Alexander Trujillo</span></div>
+            <div><strong>Correo:</strong> <span id="user-email-display">alexander.trujillo@correo.pe</span></div>
+            <div><strong>Distrito:</strong> <span id="user-district-display">San Miguel, Lima</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-columns">
+        <!-- Columna Izquierda: Configuración -->
+        <div class="config-card">
+          <h2 class="box-heading">Configuración de compra</h2>
+
+          <div class="config-block">
+            <label for="cfg-user-type" class="config-label">Tipo de usuario</label>
+            <select id="cfg-user-type" class="form-control" onchange="showToast('Tipo de usuario actualizado')">
+              <option value="frecuente" selected>Comprador frecuente (2-3 veces/semana)</option>
+              <option value="explorador">Explorador de ofertas locales</option>
+              <option value="familiar">Compras familiares semanales</option>
+            </select>
+          </div>
+
+          <div class="config-block">
+            <label for="cfg-app-usage" class="config-label">Uso de la app</label>
+            <select id="cfg-app-usage" class="form-control" onchange="showToast('Objetivo de uso guardado')">
+              <option value="planificacion" selected>Planificación semanal de compras</option>
+              <option value="precios">Comparar precios antes de salir</option>
+              <option value="rutas">Ahorrar tiempo dentro del mercado</option>
+            </select>
+          </div>
+
+          <div class="config-block">
+            <label for="cfg-preferences" class="config-label">Preferencias</label>
+            <select id="cfg-preferences" class="form-control" onchange="showToast('Preferencias actualizadas')">
+              <option value="precios" selected>Mejores precios y caseros verificados</option>
+              <option value="organicos">Productos orgánicos y agroecológicos</option>
+              <option value="distancia">Menor distancia desde casa</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Lugares transcurridos (Cuadrícula 2x2) -->
+        <div>
+          <h2 class="box-heading">Lugares transcurridos</h2>
+          <div class="visited-grid-2x2">
+            <article class="visited-card">
+              <div class="visited-num">1</div>
+              <h4>Mercado Central #1</h4>
+              <p>Visitado hace 2 días · Compra semanal de verduras y frutas.</p>
+            </article>
+            <article class="visited-card">
+              <div class="visited-num">2</div>
+              <h4>Puesto 1 — Huerta Don José</h4>
+              <p>Casero frecuente · Papa amarilla, cebolla roja y tomates.</p>
+            </article>
+            <article class="visited-card">
+              <div class="visited-num">3</div>
+              <h4>Puesto 4 — Avícola San Martín</h4>
+              <p>Visitado el sábado · Pechuga de pollo y huevos de corral.</p>
+            </article>
+            <article class="visited-card">
+              <div class="visited-num">4</div>
+              <h4>Mercado Modelo Magdalena</h4>
+              <p>Visitado hace 1 semana · Comparación de abarrotes y granos.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER / BARRA INFERIOR
+       ======================================================================== -->
+  <footer class="footer">
+    <div>
+      <strong>MercadoVivo</strong> © 2026 — Conectando compradores con mercados locales frescos.
+    </div>
+    <div class="footer-session">
+      <span id="footer-user-status">Sesión activa: Alexander Trujillo</span>
+      <button class="btn btn-primary btn-sm" onclick="navigateTo('perfil')">Ver Perfil</button>
+      <button class="btn btn-sm btn-footer-ghost" onclick="openAuthModal('login')">Cambiar Sesión</button>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL DE INICIO DE SESIÓN / REGISTRO
+       ======================================================================== -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Iniciar Sesión</h3>
+        <button class="close-modal" onclick="closeAuthModal()" aria-label="Cerrar">&times;</button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)">
+        <div class="form-group" id="modal-name-group" style="display: none;">
+          <label for="auth-name">Nombre completo</label>
+          <input type="text" id="auth-name" class="form-control" placeholder="Ej. Alexander Trujillo" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Correo electrónico</label>
+          <input type="email" id="auth-email" class="form-control" required placeholder="usuario@correo.pe" value="alexander.trujillo@correo.pe" />
+        </div>
+        <div class="form-group">
+          <label for="auth-pass">Contraseña</label>
+          <input type="password" id="auth-pass" class="form-control" required placeholder="••••••••" value="123456" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="modal-submit-btn">Entrar a MercadoVivo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Lógica JavaScript externa -->
+  <script src="app.js"></script>
+</body>
+</html>
